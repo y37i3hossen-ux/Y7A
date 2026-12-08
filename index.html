@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Servant">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Servant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--card:#fff;--ink:#14231f;--mut:#5b6b66;--line:#d5ded9;--acc:#0f766e;--accbg:#d9efec;--bad:#b91c1c;--warn:#b45309;--good:#15803d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1917;--card:#172522;--ink:#e6f0ec;--mut:#93a69f;--line:#2a3d38;--acc:#4fd1c0;--accbg:#173a35;--bad:#f87171;--warn:#fbbf24;--good:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1917;--card:#172522;--ink:#e6f0ec;--mut:#93a69f;--line:#2a3d38;--acc:#4fd1c0;--accbg:#173a35;--bad:#f87171;--warn:#fbbf24;--good:#4ade80;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;line-height:1.6;padding-bottom:84px}
+header{padding:18px 16px 6px;max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#lang{width:auto;min-height:36px;padding:4px 8px}
+h1{font-size:1.35rem;margin:0}
+header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+main{max-width:760px;margin:auto;padding:8px 16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card h2{font-size:1.05rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:.82rem;color:var(--mut);margin-bottom:2px}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-height:42px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 14px;min-height:42px;background:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){button.p{color:#06231f}}
+button.g{background:var(--accbg);color:var(--acc)}
+button.x{background:transparent;color:var(--bad);padding:4px 8px;min-height:32px}
+.res{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.row b{font-variant-numeric:tabular-nums}
+.big{font-size:1.5rem;font-weight:700;color:var(--acc)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi small{color:var(--mut);display:block}
+.kpi strong{font-size:1.2rem}
+.pos{color:var(--good)}.neg{color:var(--bad)}.warn{color:var(--warn)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item small{color:var(--mut);display:block}
+.bar{height:8px;background:var(--accbg);border-radius:6px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{padding:2px 10px;min-height:32px}
+.empty{color:var(--mut);text-align:center;padding:14px 0}
+.sub{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}
+.sub button{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.sub button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (prefers-color-scheme:dark){.sub button.on{color:#06231f}}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;font-size:.78rem;padding:8px 2px;min-height:54px}
+nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+.done{text-decoration:line-through;color:var(--mut)}#chat{max-height:48vh;overflow:auto}.msg{padding:8px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap;max-width:92%}.msg.me{background:var(--accbg);margin-inline-start:auto}.msg.ai{background:var(--bg);border:1px solid var(--line)}.chat-in{display:flex;gap:8px;margin-top:8px}.brand{display:flex;gap:10px;align-items:center}.brand svg{width:46px;height:46px;flex:none}
+.hbtns{display:flex;gap:6px;align-items:center}#helpbtn,#gearbtn{min-height:36px;padding:4px 12px}
+#tour{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#tour[hidden]{display:none}
+.tcard{background:var(--card);border-radius:18px;padding:18px;max-width:480px;width:100%;border:1px solid var(--line)}
+#tico{font-size:2rem;line-height:1.2}.tcard h2{margin:4px 0;font-size:1.15rem}.tcard p{margin:6px 0 12px;color:var(--mut)}
+#tdots{display:flex;gap:6px;margin-bottom:12px}#tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#tdots i.on{background:var(--acc)}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+[hidden]{display:none!important}
+#auth,#setup{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:16px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:420px}
+.acard p{color:var(--mut)}.acard label{margin-top:8px}.acard select{width:auto;min-height:36px;float:inline-end}
+.alogo{background:#000;color:#fff;font-weight:700;border-radius:14px;padding:10px 16px;display:inline-block;margin-bottom:6px}
+.err{color:var(--bad);min-height:1.4em;font-size:.88rem;margin:6px 0}
+.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem;margin-top:6px}.chk input{width:auto;min-height:0}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 64 64" role="img" aria-label="Servant"><rect x=".75" y=".75" width="62.5" height="62.5" rx="15" fill="#000" stroke="#2a3d38" stroke-width="1.5"/><text x="32" y="36.5" text-anchor="middle" font-family="Poppins,Cairo,Arial,sans-serif" font-weight="700" font-size="11.5" fill="#fff" textLength="50" lengthAdjust="spacingAndGlyphs">Servant</text></svg><div><h1>Servant</h1><p>احسب، سجّل، وتابع شغلك من مكان واحد. بياناتك بتتحفظ على جهازك.</p></div><div class="hbtns"><button class="g" id="helpbtn" aria-label="Help" onclick="tour(0)">?</button><button class="g" id="gearbtn" aria-label="Settings" onclick="openSetup(false)">⚙</button><select id="lang" aria-label="Language" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></div></header>
+<main>
+
+<section id="s-home" class="on">
+ <h2 id="hi" style="margin:10px 2px 0"></h2>
+ <div class="kpi" id="kpi"></div>
+ <div class="card"><h2>المصروفات حسب البند</h2><div id="cats"></div></div>
+ <div class="card"><h2>تنبيهات</h2><div id="alerts"></div></div>
+</section>
+
+<section id="s-calc">
+ <div class="sub" id="csub"></div>
+
+ <div class="card c on" data-c="price"><h2>تسعير المنتج</h2>
+  <div class="grid">
+   <div><label>التكلفة للوحدة</label><input id="p_cost" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>هامش الربح المطلوب %</label><input id="p_m" type="number" inputmode="decimal" value="30" oninput="calc()"></div>
+   <div><label>ضريبة القيمة المضافة %</label><input id="p_vat" type="number" inputmode="decimal" value="14" oninput="calc()"></div>
+  </div>
+  <div class="res" id="r_price"></div>
+ </div>
+
+ <div class="card c" data-c="be" hidden><h2>نقطة التعادل</h2>
+  <div class="grid">
+   <div><label>التكاليف الثابتة الشهرية</label><input id="b_f" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>سعر بيع الوحدة</label><input id="b_p" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>التكلفة المتغيرة للوحدة</label><input id="b_v" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>الربح المستهدف (اختياري)</label><input id="b_t" type="number" inputmode="decimal" oninput="calc()"></div>
+  </div>
+  <div class="res" id="r_be"></div>
+ </div>
+
+ <div class="card c" data-c="loan" hidden><h2>قسط القرض أو التقسيط</h2>
+  <div class="grid">
+   <div><label>المبلغ</label><input id="l_a" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>الفائدة السنوية %</label><input id="l_r" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>عدد الشهور</label><input id="l_n" type="number" inputmode="decimal" oninput="calc()"></div>
+  </div>
+  <div class="res" id="r_loan"></div>
+ </div>
+
+ <div class="card c" data-c="pct" hidden><h2>النِّسَب والخصومات</h2>
+  <div class="grid">
+   <div><label>الرقم الأول (أ)</label><input id="c_a" type="number" inputmode="decimal" oninput="calc()"></div>
+   <div><label>الرقم الثاني (ب)</label><input id="c_b" type="number" inputmode="decimal" oninput="calc()"></div>
+  </div>
+  <div class="res" id="r_pct"></div>
+ </div>
+</section>
+
+<section id="s-ledger">
+ <div class="card"><h2>تسجيل حركة</h2>
+  <div class="grid">
+   <div><label>النوع</label><select id="t_type"><option value="in">إيراد</option><option value="out">مصروف</option></select></div>
+   <div><label>المبلغ</label><input id="t_amt" type="number" inputmode="decimal"></div>
+   <div><label>البند (إيجار، مرتبات…)</label><input id="t_cat" list="cl"><datalist id="cl"></datalist></div>
+   <div><label>ملاحظة</label><input id="t_note"></div>
+  </div>
+  <p><button class="p" onclick="addTx()">حفظ الحركة</button></p>
+ </div>
+ <div class="card"><h2>آخر الحركات</h2><div id="txs"></div></div>
+</section>
+
+<section id="s-stock">
+ <div class="card"><h2>إضافة صنف</h2>
+  <div class="grid">
+   <div><label>اسم الصنف</label><input id="i_name"></div>
+   <div><label>الكمية</label><input id="i_qty" type="number" inputmode="decimal"></div>
+   <div><label>سعر الشراء</label><input id="i_cost" type="number" inputmode="decimal"></div>
+   <div><label>سعر البيع</label><input id="i_price" type="number" inputmode="decimal"></div>
+   <div><label>حد التنبيه (أقل كمية)</label><input id="i_min" type="number" inputmode="decimal" value="5"></div>
+  </div>
+  <p><button class="p" onclick="addItem()">إضافة للمخزون</button></p>
+ </div>
+ <div class="card"><h2>المخزون</h2><div id="stock"></div></div>
+</section>
+
+<section id="s-tasks">
+ <div class="card"><h2>مهمة جديدة</h2>
+  <div class="grid"><div><label>المهمة</label><input id="k_t"></div><div><label>الموعد</label><input id="k_d" type="date"></div></div>
+  <p><button class="p" onclick="addTask()">إضافة</button></p>
+ </div>
+ <div class="card"><h2>المهام</h2><div id="tasks"></div></div>
+</section>
+
+<section id="s-ai">
+ <div class="card"><h2>اسأل المساعد</h2>
+  <div id="chat" aria-live="polite"></div>
+  <div class="sub"><button onclick="ask(this.textContent)">حلّل أرقامي</button><button onclick="ask(this.textContent)">إزاي أخفض المصروفات؟</button><button onclick="ask(this.textContent)">إيه الأصناف اللي لازم أطلبها؟</button></div>
+  <div class="chat-in"><input id="q" dir="auto" onkeydown="if(event.key==='Enter')ask()"><button class="p" onclick="ask()">إرسال</button></div>
+ </div>
+</section>
+</main>
+<div id="tour" hidden role="dialog" aria-modal="true"><div class="tcard"><div id="tico"></div><h2 id="ttl"></h2><p id="tbd"></p><div id="tdots"></div><div class="trow"><button class="g" id="tskip" onclick="endTour()"></button><span><button class="g" id="tback" onclick="tour(TI-1)"></button> <button class="p" id="tnext" onclick="tnext()"></button></span></div></div></div>
+<div id="auth" hidden></div><div id="setup" hidden></div>
+<nav id="nav"></nav>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var f=function(n){return isFinite(n)?(+n).toLocaleString('en-US',{maximumFractionDigits:2}):'—'};
+var v=function(id){return parseFloat($('#'+id).value)||0};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var S={tx:[],inv:[],tasks:[]};
+try{var d=localStorage.getItem('biz_v1');if(d)S=Object.assign(S,JSON.parse(d))}catch(e){}
+function save(){try{localStorage.setItem('biz_v1',JSON.stringify(S))}catch(e){}}
+function row(a,b,c){return '<div class="row"><span>'+a+'</span><b class="'+(c||'')+'">'+b+'</b></div>'}
+
+var TABS=[['home','الرئيسية'],['calc','حاسبات'],['ledger','الحسابات'],['stock','المخزون'],['tasks','المهام'],['ai','المساعد']];
+$('#nav').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
+function go(id){
+ document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==='s-'+id)});
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===id)});
+ render();window.scrollTo(0,0);
+}
+var CS=[['price','التسعير'],['be','التعادل'],['loan','الأقساط'],['pct','النسب']];
+$('#csub').innerHTML=CS.map(function(c,i){return '<button class="'+(i?'':'on')+'" data-c="'+c[0]+'" onclick="cgo(\''+c[0]+'\')">'+c[1]+'</button>'}).join('');
+function cgo(id){
+ document.querySelectorAll('.c').forEach(function(c){c.hidden=c.dataset.c!==id});
+ document.querySelectorAll('#csub button').forEach(function(b){b.classList.toggle('on',b.dataset.c===id)});
+}
+
+function calc(){
+ var c=v('p_cost'),m=v('p_m'),vt=v('p_vat');
+ if(c>0&&m<100){var p=c/(1-m/100),pr=p-c;
+  $('#r_price').innerHTML=row('سعر البيع قبل الضريبة',f(p))+row('الضريبة',f(p*vt/100))+'<div class="row"><span>السعر النهائي للعميل</span><span class="big">'+f(p*(1+vt/100))+'</span></div>'+row('ربح الوحدة',f(pr),'pos')+row('نسبة الزيادة على التكلفة (Markup)',f(pr/c*100)+'%');
+ }else $('#r_price').innerHTML='<div class="empty">اكتب التكلفة والهامش (أقل من 100%)</div>';
+
+ var F=v('b_f'),P=v('b_p'),V=v('b_v'),T=v('b_t'),cm=P-V;
+ if(F>0&&cm>0){var u=Math.ceil(F/cm);
+  var h=row('هامش المساهمة للوحدة',f(cm))+'<div class="row"><span>الوحدات للتعادل</span><span class="big">'+f(u)+'</span></div>'+row('المبيعات للتعادل',f(u*P));
+  if(T>0){var u2=Math.ceil((F+T)/cm);h+=row('وحدات لتحقيق الربح المستهدف',f(u2),'pos')+row('مبيعاتها',f(u2*P))}
+  $('#r_be').innerHTML=h;
+ }else $('#r_be').innerHTML='<div class="empty">السعر لازم يكون أعلى من التكلفة المتغيرة</div>';
+
+ var A=v('l_a'),R=v('l_r')/1200,N=v('l_n');
+ if(A>0&&N>0){var pm=R?A*R/(1-Math.pow(1+R,-N)):A/N;
+  $('#r_loan').innerHTML='<div class="row"><span>القسط الشهري</span><span class="big">'+f(pm)+'</span></div>'+row('إجمالي المدفوع',f(pm*N))+row('إجمالي الفوائد',f(pm*N-A),'warn');
+ }else $('#r_loan').innerHTML='<div class="empty">اكتب المبلغ وعدد الشهور</div>';
+
+ var a=v('c_a'),b=v('c_b');
+ if(a||b){$('#r_pct').innerHTML=row('أ% من ب',f(a/100*b))+row('أ كنسبة من ب',b?f(a/b*100)+'%':'—')+row('التغيّر من أ إلى ب',a?f((b-a)/a*100)+'%':'—',b>=a?'pos':'neg')+row('ب بعد خصم أ%',f(b*(1-a/100)))+row('ب بعد إضافة أ%',f(b*(1+a/100)));
+ }else $('#r_pct').innerHTML='<div class="empty">اكتب رقمين</div>';
+}
+
+function addTx(){
+ var a=v('t_amt');if(a<=0)return;
+ S.tx.unshift({id:Date.now(),type:$('#t_type').value,amt:a,cat:$('#t_cat').value.trim()||'عام',note:$('#t_note').value.trim(),date:new Date().toISOString().slice(0,10)});
+ ['t_amt','t_cat','t_note'].forEach(function(i){$('#'+i).value=''});save();render();
+}
+function delTx(id){S.tx=S.tx.filter(function(t){return t.id!==id});save();render()}
+function addItem(){
+ var n=$('#i_name').value.trim();if(!n)return;
+ S.inv.push({id:Date.now(),name:n,qty:v('i_qty'),cost:v('i_cost'),price:v('i_price'),min:v('i_min')});
+ ['i_name','i_qty','i_cost','i_price'].forEach(function(i){$('#'+i).value=''});save();render();
+}
+function qty(id,d){S.inv.forEach(function(i){if(i.id===id)i.qty=Math.max(0,i.qty+d)});save();render()}
+function delItem(id){S.inv=S.inv.filter(function(i){return i.id!==id});save();render()}
+function addTask(){
+ var t=$('#k_t').value.trim();if(!t)return;
+ S.tasks.push({id:Date.now(),t:t,d:$('#k_d').value,done:false});$('#k_t').value='';save();render();
+}
+function tog(id){S.tasks.forEach(function(k){if(k.id===id)k.done=!k.done});save();render()}
+function delTask(id){S.tasks=S.tasks.filter(function(k){return k.id!==id});save();render()}
+
+function render(){
+ var inc=0,exp=0,cats={};
+ S.tx.forEach(function(t){if(t.type==='in')inc+=t.amt;else{exp+=t.amt;cats[t.cat]=(cats[t.cat]||0)+t.amt}});
+ var stockVal=0,pot=0,low=[];
+ S.inv.forEach(function(i){stockVal+=i.qty*i.cost;pot+=i.qty*(i.price-i.cost);if(i.qty<=i.min)low.push(i)});
+ var open=S.tasks.filter(function(k){return!k.done});
+ var net=inc-exp;
+ $('#kpi').innerHTML=
+  '<div><small>الإيرادات</small><strong class="pos">'+f(inc)+'</strong></div>'+
+  '<div><small>المصروفات</small><strong class="neg">'+f(exp)+'</strong></div>'+
+  '<div><small>صافي الربح</small><strong class="'+(net>=0?'pos':'neg')+'">'+f(net)+'</strong></div>'+
+  '<div><small>هامش الربح</small><strong>'+(inc?f(net/inc*100)+'%':'—')+'</strong></div>'+
+  '<div><small>قيمة المخزون (بالتكلفة)</small><strong>'+f(stockVal)+'</strong></div>'+
+  '<div><small>ربح المخزون المتوقع</small><strong class="pos">'+f(pot)+'</strong></div>';
+ var ck=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
+ $('#cats').innerHTML=ck.length?ck.map(function(k){return '<div class="row"><span>'+esc(k)+'</span><b>'+f(cats[k])+' ('+f(cats[k]/exp*100)+'%)</b></div><div class="bar"><i style="width:'+(cats[k]/exp*100)+'%"></i></div>'}).join(''):'<div class="empty">سجّل مصروفات من تبويب الحسابات وهتظهر هنا</div>';
+ var al=[];
+ low.forEach(function(i){al.push('<div class="row warn"><span>مخزون قليل: '+esc(i.name)+'</span><b>'+f(i.qty)+' متبقي</b></div>')});
+ var today=new Date().toISOString().slice(0,10);
+ open.forEach(function(k){if(k.d&&k.d<=today)al.push('<div class="row neg"><span>مهمة '+(k.d<today?'متأخرة':'النهاردة')+': '+esc(k.t)+'</span><b>'+esc(k.d)+'</b></div>')});
+ if(exp>inc&&exp>0)al.push('<div class="row neg"><span>المصروفات أعلى من الإيرادات</span><b>'+f(exp-inc)+'</b></div>');
+ $('#alerts').innerHTML=al.length?al.join(''):'<div class="empty">كله تمام، مفيش تنبيهات</div>';
+
+ $('#txs').innerHTML=S.tx.length?S.tx.slice(0,40).map(function(t){return '<div class="item"><div><b>'+esc(t.cat)+'</b><small>'+esc(t.date)+(t.note?' · '+esc(t.note):'')+'</small></div><div><b class="'+(t.type==='in'?'pos':'neg')+'">'+(t.type==='in'?'+':'-')+f(t.amt)+'</b><button class="x" onclick="delTx('+t.id+')">حذف</button></div></div>'}).join(''):'<div class="empty">مفيش حركات لسه</div>';
+
+ $('#stock').innerHTML=S.inv.length?S.inv.map(function(i){var mg=i.price?(i.price-i.cost)/i.price*100:0;return '<div class="item"><div><b>'+esc(i.name)+'</b><small>شراء '+f(i.cost)+' · بيع '+f(i.price)+' · هامش '+f(mg)+'%</small>'+(i.qty<=i.min?'<small class="warn">وصل لحد التنبيه</small>':'')+'</div><div class="qty"><button class="g" onclick="qty('+i.id+',-1)">-</button><b>'+f(i.qty)+'</b><button class="g" onclick="qty('+i.id+',1)">+</button><button class="x" onclick="delItem('+i.id+')">حذف</button></div></div>'}).join(''):'<div class="empty">ضيف أول صنف</div>';
+
+ $('#tasks').innerHTML=S.tasks.length?S.tasks.map(function(k){return '<div class="item"><div><span class="'+(k.done?'done':'')+'">'+esc(k.t)+'</span>'+(k.d?'<small>'+esc(k.d)+'</small>':'')+'</div><div><button class="g" onclick="tog('+k.id+')">'+(k.done?'إلغاء':'تم')+'</button><button class="x" onclick="delTask('+k.id+')">حذف</button></div></div>'}).join(''):'<div class="empty">مفيش مهام</div>';
+}
+/* i18n */
+var LANG='ar';try{LANG=localStorage.getItem('biz_lang')||'ar'}catch(e){}
+var D={'مساعد الأعمال الذكي':'Smart Business Assistant','احسب، سجّل، وتابع شغلك من مكان واحد. بياناتك بتتحفظ على جهازك.':'Calculate, record and track your business in one place. Your data is saved on your device.','الرئيسية':'Home','حاسبات':'Calculators','الحسابات':'Ledger','المخزون':'Stock','المهام':'Tasks','المساعد':'Assistant','الإيرادات':'Revenue','المصروفات':'Expenses','صافي الربح':'Net profit','هامش الربح المطلوب %':'Target profit margin %','هامش الربح':'Profit margin','قيمة المخزون (بالتكلفة)':'Stock value (at cost)','ربح المخزون المتوقع':'Expected stock profit','المصروفات حسب البند':'Expenses by category','تنبيهات':'Alerts','سجّل مصروفات من تبويب الحسابات وهتظهر هنا':'Record expenses in the Ledger tab and they will show here','مخزون قليل':'Low stock','متبقي':'left','مهمة متأخرة':'Overdue task','مهمة النهاردة':'Task due today','المصروفات أعلى من الإيرادات':'Expenses exceed revenue','كله تمام، مفيش تنبيهات':'All good, no alerts','التسعير':'Pricing','التعادل':'Break-even','الأقساط':'Installments','النسب':'Percent','تسعير المنتج':'Product pricing','التكلفة للوحدة':'Cost per unit','ضريبة القيمة المضافة %':'VAT %','سعر البيع قبل الضريبة':'Price before VAT','الضريبة':'VAT','السعر النهائي للعميل':'Final customer price','ربح الوحدة':'Profit per unit','نسبة الزيادة على التكلفة':'Markup on cost','اكتب التكلفة والهامش (أقل من 100%)':'Enter cost and margin (below 100%)','نقطة التعادل':'Break-even point','التكاليف الثابتة الشهرية':'Monthly fixed costs','سعر بيع الوحدة':'Selling price per unit','التكلفة المتغيرة للوحدة':'Variable cost per unit','الربح المستهدف (اختياري)':'Target profit (optional)','هامش المساهمة للوحدة':'Contribution per unit','الوحدات للتعادل':'Units to break even','المبيعات للتعادل':'Sales to break even','وحدات لتحقيق الربح المستهدف':'Units for target profit','مبيعاتها':'Its sales','السعر لازم يكون أعلى من التكلفة المتغيرة':'Price must be above the variable cost','قسط القرض أو التقسيط':'Loan or installment payment','المبلغ':'Amount','الفائدة السنوية %':'Annual interest %','عدد الشهور':'Number of months','القسط الشهري':'Monthly payment','إجمالي المدفوع':'Total paid','إجمالي الفوائد':'Total interest','اكتب المبلغ وعدد الشهور':'Enter amount and months','النِّسَب والخصومات':'Percentages and discounts','الرقم الأول (أ)':'First number (A)','الرقم الثاني (ب)':'Second number (B)','أ% من ب':'A% of B','أ كنسبة من ب':'A as % of B','التغيّر من أ إلى ب':'Change from A to B','ب بعد خصم أ%':'B after A% discount','ب بعد إضافة أ%':'B after adding A%','اكتب رقمين':'Enter two numbers','تسجيل حركة':'Record transaction','النوع':'Type','إيراد':'Income','مصروف':'Expense','البند (إيجار، مرتبات…)':'Category (rent, salaries…)','ملاحظة':'Note','حفظ الحركة':'Save transaction','آخر الحركات':'Recent transactions','مفيش حركات لسه':'No transactions yet','حذف':'Delete','عام':'General','إضافة صنف':'Add item','اسم الصنف':'Item name','الكمية':'Quantity','سعر الشراء':'Purchase price','سعر البيع':'Selling price','حد التنبيه (أقل كمية)':'Alert level (min quantity)','إضافة للمخزون':'Add to stock','شراء':'Buy','بيع':'Sell','هامش':'Margin','وصل لحد التنبيه':'Reached alert level','ضيف أول صنف':'Add your first item','مهمة جديدة':'New task','المهمة':'Task','الموعد':'Due date','إضافة':'Add','تم':'Done','إلغاء':'Undo','مفيش مهام':'No tasks','اسأل المساعد':'Ask the assistant','حلّل أرقامي':'Analyze my numbers','إزاي أخفض المصروفات؟':'How can I cut expenses?','إيه الأصناف اللي لازم أطلبها؟':'Which items should I reorder?','لخّص مهامي':'Summarize my tasks','إرسال':'Send','المساعد غير متاح هنا':'The assistant is not available here','اكتب سؤالك…':'Type your question…','حصل خطأ، جرّب تاني':'Something went wrong, try again'};
+var RX=Object.keys(D).sort(function(a,b){return b.length-a.length}).map(function(k){return [new RegExp('(?<![\u0600-\u06FF])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0600-\u06FF])','g'),D[k]]});
+function t(s){return LANG==='ar'?s:(D[s]||s)}
+function tr(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('مساعد الأعمال الذكي');$('#lang').value=LANG;$('#q').placeholder=t('اكتب سؤالك…');
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#chat,#tour,#hi,#auth,#setup'))continue;
+  if(n.__o===undefined)n.__o=n.nodeValue;var s=n.__o;
+  if(LANG!=='ar')RX.forEach(function(r){s=s.replace(r[0],r[1])});
+  if(n.nodeValue!==s)n.nodeValue=s}
+}
+var _r=render,_c=calc;render=function(){_r();tr()};calc=function(){_c();tr()};
+function setLang(l){LANG=l;try{localStorage.setItem('biz_lang',l)}catch(e){}render();calc()}
+/* AI assistant */
+var HIST=[],AI=null,busy=false;
+async function remoteAI(m,o){var r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:m})});var j=await r.json();if(!r.ok)throw new Error(j.error||'error');if(o&&o.onText)o.onText({text:j.text});return {text:j.text}}
+try{claude.use('sample').then(function(s){AI=s})}catch(e){}
+function bubble(r,x){var d=document.createElement('div');d.className='msg '+r;d.dir='auto';d.textContent=x;$('#chat').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function ctx(){var inc=0,exp=0,cats={};S.tx.forEach(function(x){if(x.type==='in')inc+=x.amt;else{exp+=x.amt;cats[x.cat]=(cats[x.cat]||0)+x.amt}});
+ return JSON.stringify({businessType:U&&U.type,income:inc,expenses:exp,net:inc-exp,expensesByCategory:cats,recentTransactions:S.tx.slice(0,15).map(function(x){return [x.date,x.type,x.amt,x.cat,x.note]}),inventory:S.inv.map(function(i){return {name:i.name,qty:i.qty,cost:i.cost,price:i.price,min:i.min}})})}
+async function ask(text){
+ text=(text||$('#q').value).trim();if(!text||busy)return;
+ var ai=AI||(AI_URL?remoteAI:null);if(!ai){bubble('ai',t('المساعد غير متاح هنا'));return}
+ $('#q').value='';bubble('me',text);HIST.push({role:'user',content:text});
+ var out=bubble('ai','…'),m=HIST.slice(-9).map(function(x){return {role:x.role,content:x.content}});
+ m[0].content='You are Servant, the smart assistant inside a small-business management app. You fluently understand Arabic in every dialect (Egyptian, Gulf, Levantine, Maghrebi, MSA), Arabizi/Franco-Arabic, Arabic-Indic digits and spoken amounts (ألف، ألفين، مية، نص، ربع، تلتمية), and local currencies (جنيه، ريال، درهم، دينار). Always reply in the language and dialect the user wrote in; if unclear, use '+({ar:'Egyptian Arabic',en:'English',fr:'French',es:'Spanish'}[LANG])+'. Be brief and practical (phone screen). You ONLY answer questions about this user’s accounts (income, expenses, profit) and stock/inventory, using the business data below. Do the math precisely and never invent data. You cannot record or change anything. If asked about anything else, politely decline in one sentence and say what you can help with. Today is '+new Date().toISOString().slice(0,10)+'.\nBUSINESS DATA: '+ctx()+'\n---\n'+m[0].content;
+ busy=true;
+ try{var r=await ai(m,{cache:false,onText:function(x){out.textContent=x.text}});out.textContent=r.text;HIST.push({role:'assistant',content:r.text})}
+ catch(e){out.textContent=t('حصل خطأ، جرّب تاني');HIST.pop()}
+ busy=false;
+}
+/* extra languages + voice */
+D['Servant']='Servant';
+var K=Object.keys(D),RXC={},L={fr:['Assistant commercial intelligent','Calculez, enregistrez et suivez votre activité au même endroit. Vos données restent sur votre appareil.','Accueil','Calculs','Comptes','Stock','Tâches','Assistant','Revenus','Dépenses','Bénéfice net','Marge cible %','Marge bénéficiaire','Valeur du stock (au coût)','Bénéfice de stock prévu','Dépenses par catégorie','Alertes','Enregistrez des dépenses dans l’onglet Comptes et elles s’afficheront ici','Stock faible','restant','Tâche en retard','Tâche du jour','Les dépenses dépassent les revenus','Tout va bien, aucune alerte','Prix','Rentabilité','Mensualités','Pourcentages','Prix du produit','Coût unitaire','TVA %','Prix avant TVA','TVA','Prix final client','Bénéfice unitaire','Majoration sur coût','Saisissez le coût et la marge (moins de 100 %)','Seuil de rentabilité','Charges fixes mensuelles','Prix de vente unitaire','Coût variable unitaire','Bénéfice visé (facultatif)','Marge sur coût variable unitaire','Unités pour être rentable','Ventes pour être rentable','Unités pour le bénéfice visé','Leurs ventes','Le prix doit dépasser le coût variable','Mensualité de prêt ou paiement échelonné','Montant','Taux annuel %','Nombre de mois','Mensualité','Total payé','Total des intérêts','Saisissez le montant et le nombre de mois','Pourcentages et remises','Premier nombre (A)','Deuxième nombre (B)','A % de B','A en % de B','Variation de A à B','B après remise de A %','B après ajout de A %','Saisissez deux nombres','Enregistrer une opération','Type','Revenu','Dépense','Catégorie (loyer, salaires…)','Note','Enregistrer','Dernières opérations','Aucune opération','Supprimer','Général','Ajouter un article','Nom de l’article','Quantité','Prix d’achat','Prix de vente','Seuil d’alerte (quantité min.)','Ajouter au stock','Achat','Vente','Marge','Seuil d’alerte atteint','Ajoutez votre premier article','Nouvelle tâche','Tâche','Échéance','Ajouter','Fait','Annuler','Aucune tâche','Demander à l’assistant','Analyse mes chiffres','Comment réduire mes dépenses ?','Quels articles dois-je réapprovisionner ?','Résume mes tâches','Envoyer','L’assistant n’est pas disponible ici','Posez votre question…','Une erreur est survenue, réessayez','Servant'],es:['Asistente de negocios inteligente','Calcula, registra y sigue tu negocio en un solo lugar. Tus datos se guardan en tu dispositivo.','Inicio','Calculadoras','Cuentas','Inventario','Tareas','Asistente','Ingresos','Gastos','Beneficio neto','Margen objetivo %','Margen de beneficio','Valor del inventario (a costo)','Beneficio esperado del inventario','Gastos por categoría','Alertas','Registra gastos en la pestaña Cuentas y aparecerán aquí','Stock bajo','restantes','Tarea atrasada','Tarea para hoy','Los gastos superan los ingresos','Todo en orden, sin alertas','Precios','Equilibrio','Cuotas','Porcentajes','Precio del producto','Costo por unidad','IVA %','Precio sin IVA','IVA','Precio final al cliente','Beneficio por unidad','Recargo sobre el costo','Ingresa el costo y el margen (menos de 100 %)','Punto de equilibrio','Costos fijos mensuales','Precio de venta por unidad','Costo variable por unidad','Beneficio objetivo (opcional)','Margen de contribución por unidad','Unidades para el equilibrio','Ventas para el equilibrio','Unidades para el beneficio objetivo','Sus ventas','El precio debe superar el costo variable','Cuota de préstamo o pago a plazos','Monto','Interés anual %','Número de meses','Cuota mensual','Total pagado','Total de intereses','Ingresa el monto y los meses','Porcentajes y descuentos','Primer número (A)','Segundo número (B)','A % de B','A como % de B','Cambio de A a B','B tras descuento de A %','B tras sumar A %','Ingresa dos números','Registrar movimiento','Tipo','Ingreso','Gasto','Categoría (alquiler, sueldos…)','Nota','Guardar movimiento','Últimos movimientos','Aún no hay movimientos','Eliminar','General','Agregar artículo','Nombre del artículo','Cantidad','Precio de compra','Precio de venta','Nivel de alerta (cantidad mínima)','Agregar al inventario','Compra','Venta','Margen','Llegó al nivel de alerta','Agrega tu primer artículo','Nueva tarea','Tarea','Fecha límite','Agregar','Hecho','Deshacer','Sin tareas','Pregunta al asistente','Analiza mis números','¿Cómo reduzco mis gastos?','¿Qué artículos debo reponer?','Resume mis tareas','Enviar','El asistente no está disponible aquí','Escribe tu pregunta…','Algo salió mal, inténtalo de nuevo','Servant']};
+if(!(LANG in L)&&LANG!=='ar'&&LANG!=='en')LANG='ar';
+function mkRX(){if(RXC[LANG])return RXC[LANG];var v=LANG==='en'?K.map(function(k){return D[k]}):L[LANG];return RXC[LANG]=K.map(function(k,i){return [k,v[i]]}).sort(function(a,b){return b[0].length-a[0].length}).map(function(p){return [new RegExp('(?<![\u0600-\u06FF])'+p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0600-\u06FF])','g'),p[1]]})}
+t=function(s){if(LANG==='ar')return s;var i=K.indexOf(s);if(i<0)return s;return LANG==='en'?D[s]:L[LANG][i]};
+tr=function(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('Servant');$('#lang').value=LANG;$('#q').placeholder=t('اكتب سؤالك…');
+ var R=LANG==='ar'?null:mkRX(),w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#chat,#tour,#hi,#auth,#setup'))continue;
+  if(n.__o===undefined)n.__o=n.nodeValue;var s=n.__o;
+  if(R)R.forEach(function(r){s=s.replace(r[0],r[1])});
+  if(n.nodeValue!==s)n.nodeValue=s}
+};
+/* onboarding tour */
+var TOUR={
+ar:{b:['التالي','السابق','تخطّي','يلا نبدأ'],s:[
+['👋','أهلاً بيك في Servant','مكان واحد تحسب فيه وتسجّل وتتابع شغلك. هنعدّي على كل حاجة في التطبيق في دقيقة.','home'],
+['📊','الرئيسية','لوحة بتعرض إيراداتك ومصروفاتك وصافي ربحك وقيمة المخزون، وتنبيهات لو في مخزون قليل أو مهمة متأخرة.','home'],
+['🧮','حاسبات','أربع حاسبات بتحسب فوراً وانت بتكتب: تسعير المنتج بالضريبة، ونقطة التعادل، وأقساط القرض، والنسب والخصومات. بدّل بينهم من الأزرار فوق.','calc'],
+['🧾','الحسابات','سجّل كل إيراد ومصروف مع البند. الرئيسية بتجمّعهم وبتوزّع مصروفاتك على البنود.','ledger'],
+['📦','المخزون','ضيف أصنافك بسعر الشراء والبيع، وزوّد أو قلّل الكمية بزرار + و-. التطبيق بيحسب هامش كل صنف وبينبهك لما الكمية توصل لحد التنبيه.','stock'],
+['✅','المهام','اكتب مهامك بمواعيدها وعلّم اللي خلص. المتأخر بيظهر في تنبيهات الرئيسية.','tasks'],
+['✨','المساعد الذكي','اسأله بأي لهجة عربية أو أي لغة، زي "حلّل أرقامي". بيجاوب بس على أسئلتك عن الحسابات والإيرادات والمصروفات والمخزون.','ai'],
+['🚀','جاهز تبدأ','بياناتك محفوظة على جهازك. غيّر اللغة من القايمة فوق، وارجع للشرح في أي وقت من زرار ?.','home']]},
+en:{b:['Next','Back','Skip','Get started'],s:[
+['👋','Welcome to Servant','One place to calculate, record and track your business. A one-minute tour of everything.','home'],
+['📊','Home','A dashboard with your revenue, expenses, net profit and stock value, plus alerts for low stock or overdue tasks.','home'],
+['🧮','Calculators','Four calculators that update as you type: product pricing with VAT, break-even, loan installments, and percentages and discounts. Switch with the buttons at the top.','calc'],
+['🧾','Ledger','Record every income and expense with a category. Home totals them and breaks expenses down by category.','ledger'],
+['📦','Stock','Add items with purchase and selling prices, and change quantities with + and -. It shows each item’s margin and warns you when quantity hits the alert level.','stock'],
+['✅','Tasks','Add tasks with due dates and tick them off. Overdue ones show up in Home alerts.','tasks'],
+['✨','Smart assistant','Ask in any language or Arabic dialect, like “Analyze my numbers”. It only answers questions about your accounts, income, expenses and stock.','ai'],
+['🚀','Ready to go','Your data is saved on your device. Change the language from the menu at the top, and reopen this tour anytime with the ? button.','home']]},
+fr:{b:['Suivant','Retour','Passer','Commencer'],s:[
+['👋','Bienvenue sur Servant','Un seul endroit pour calculer, enregistrer et suivre votre activité. Petit tour en une minute.','home'],
+['📊','Accueil','Un tableau de bord avec revenus, dépenses, bénéfice net et valeur du stock, plus des alertes de stock faible ou de tâches en retard.','home'],
+['🧮','Calculs','Quatre calculatrices qui se mettent à jour pendant la saisie : prix avec TVA, seuil de rentabilité, mensualités de prêt, pourcentages et remises. Changez avec les boutons du haut.','calc'],
+['🧾','Comptes','Enregistrez chaque revenu et dépense avec une catégorie. L’accueil les additionne et répartit les dépenses par catégorie.','ledger'],
+['📦','Stock','Ajoutez vos articles avec prix d’achat et de vente, et modifiez les quantités avec + et -. La marge de chaque article est calculée et une alerte s’affiche au seuil.','stock'],
+['✅','Tâches','Ajoutez des tâches avec échéance et cochez-les. Les retards apparaissent dans les alertes.','tasks'],
+['✨','Assistant intelligent','Posez vos questions dans n’importe quelle langue ou dialecte arabe, par ex. « Analyse mes chiffres ». Il répond uniquement aux questions sur vos comptes, revenus, dépenses et stock.','ai'],
+['🚀','Prêt à démarrer','Vos données restent sur votre appareil. Changez la langue avec le menu en haut et rouvrez ce guide à tout moment avec le bouton ?.','home']]},
+es:{b:['Siguiente','Atrás','Omitir','Empezar'],s:[
+['👋','Te damos la bienvenida a Servant','Un solo lugar para calcular, registrar y seguir tu negocio. Un recorrido de un minuto.','home'],
+['📊','Inicio','Un panel con tus ingresos, gastos, beneficio neto y valor del inventario, además de alertas de stock bajo o tareas atrasadas.','home'],
+['🧮','Calculadoras','Cuatro calculadoras que se actualizan mientras escribes: precio con IVA, punto de equilibrio, cuotas de préstamo y porcentajes y descuentos. Cambia con los botones de arriba.','calc'],
+['🧾','Cuentas','Registra cada ingreso y gasto con su categoría. Inicio los suma y reparte los gastos por categoría.','ledger'],
+['📦','Inventario','Agrega artículos con precio de compra y de venta, y cambia las cantidades con + y -. Calcula el margen de cada uno y avisa al llegar al nivel de alerta.','stock'],
+['✅','Tareas','Agrega tareas con fecha y márcalas como hechas. Las atrasadas aparecen en las alertas.','tasks'],
+['✨','Asistente inteligente','Pregunta en cualquier idioma o dialecto árabe, por ejemplo «Analiza mis números». Solo responde preguntas sobre tus cuentas, ingresos, gastos e inventario.','ai'],
+['🚀','Listo para empezar','Tus datos se guardan en tu dispositivo. Cambia el idioma en el menú de arriba y vuelve a este recorrido con el botón ?.','home']]}
+};
+var TI=0;
+function TS(){return (TOUR[LANG]||TOUR.en).s.filter(function(x){return on(x[3])})}
+function tour(i){
+ var T=TOUR[LANG]||TOUR.en,S2=TS(),n=S2.length;if(i<0||i>=n)return;TI=i;var s=S2[i];
+ $('#tour').hidden=false;go(s[3]);
+ $('#tico').textContent=s[0];$('#ttl').textContent=s[1];$('#tbd').textContent=s[2];
+ $('#tdots').innerHTML=S2.map(function(x,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join('');
+ $('#tnext').textContent=i===n-1?T.b[3]:T.b[0];$('#tback').textContent=T.b[1];$('#tskip').textContent=T.b[2];
+ $('#tback').hidden=i===0;$('#tskip').hidden=i===n-1;
+ $('#tnext').focus();
+}
+function tnext(){var n=TS().length;if(TI<n-1)tour(TI+1);else endTour()}
+function endTour(){$('#tour').hidden=true;try{localStorage.setItem('biz_tour','1')}catch(e){}go('home')}
+/* auth + personalization */
+var U=null;try{U=JSON.parse(localStorage.getItem('biz_user'))}catch(e){}
+function saveU(){try{localStorage.setItem('biz_user',JSON.stringify(U))}catch(e){}}
+function setSess(v){try{v?localStorage.setItem('biz_sess','1'):localStorage.removeItem('biz_sess')}catch(e){}}
+function sess(){try{return localStorage.getItem('biz_sess')==='1'}catch(e){return false}}
+var AU={
+ar:{reg:'إنشاء حساب',regd:'اكتب اسمك وباسوورد. بياناتك هتتحفظ على جهازك.',name:'الاسم',pw:'الباسوورد',pw2:'تأكيد الباسوورد',go:'إنشاء الحساب',back:'أهلاً بعودتك',enter:'دخول',forgot:'نسيت الباسوورد؟ مسح كل البيانات',sure:'ده هيمسح كل بياناتك نهائياً. متأكد؟',yes:'نعم، امسح',no:'إلغاء',e1:'اكتب اسمك',e2:'الباسوورد 4 حروف على الأقل',e3:'الباسوورد مش متطابق',e4:'الباسوورد غلط',set:'خصّص التطبيق ليك',q1:'شغلك إيه؟',q2:'عاوز التطبيق يخدمك في إيه؟',save:'حفظ',out:'تسجيل الخروج',st:'الإعدادات',hi:'أهلاً',types:['تجارة / محل','مطعم / كافيه','خدمات / فريلانس','ورشة / مصنع','حاجة تانية'],goals:['الإيرادات والمصروفات','المخزون','التسعير والأرباح','المهام','المساعد الذكي']},
+en:{reg:'Create account',regd:'Enter your name and a password. Your data is saved on your device.',name:'Name',pw:'Password',pw2:'Confirm password',go:'Create account',back:'Welcome back',enter:'Log in',forgot:'Forgot password? Erase all data',sure:'This will permanently erase all your data. Are you sure?',yes:'Yes, erase',no:'Cancel',e1:'Enter your name',e2:'Password must be at least 4 characters',e3:'Passwords do not match',e4:'Wrong password',set:'Set up the app for you',q1:'What is your business?',q2:'What do you want the app to help you with?',save:'Save',out:'Log out',st:'Settings',hi:'Hello',types:['Retail / shop','Restaurant / café','Services / freelance','Workshop / factory','Something else'],goals:['Income and expenses','Stock','Pricing and profit','Tasks','Smart assistant']}};
+function A(){return AU[LANG]||AU.en}
+function u(k){return A()[k]}
+var TYPES=['retail','food','service','factory','other'],GOALS=['acc','stock','price','tasks','ai'];
+var PRE={retail:[25,'بضاعة,إيجار,مرتبات,كهرباء,شحن,تسويق','Goods,Rent,Salaries,Electricity,Shipping,Marketing'],food:[60,'خامات,إيجار,مرتبات,غاز وكهرباء,تغليف,تسويق','Ingredients,Rent,Salaries,Gas & electricity,Packaging,Marketing'],service:[50,'إعلانات,اشتراكات وبرامج,مواصلات,إيجار,أدوات,ضرائب','Ads,Software,Transport,Rent,Equipment,Taxes'],factory:[30,'خامات,مرتبات,صيانة,كهرباء,نقل,إيجار','Materials,Salaries,Maintenance,Electricity,Transport,Rent'],other:[30,'إيجار,مرتبات,مصاريف عامة,تسويق','Rent,Salaries,General,Marketing']};
+function dflt(t){return {acc:true,stock:t!=='service',price:true,tasks:true,ai:true}}
+async function hp(pw,salt){
+ var enc=new TextEncoder();
+ if(window.crypto&&crypto.subtle){var k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);var b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},k,256);return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+ var h=5381,s=salt+pw;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'w'+h;
+}
+function langSel(m){return '<select aria-label="Language" onchange="setLang(this.value);authUI(\''+m+'\')">'+[['ar','العربية'],['en','English'],['fr','Français'],['es','Español']].map(function(l){return '<option value="'+l[0]+'"'+(LANG===l[0]?' selected':'')+'>'+l[1]+'</option>'}).join('')+'</select>'}
+function authUI(m){
+ var o=$('#auth');o.hidden=false;var h='<div class="acard">'+langSel(m)+'<div class="alogo">Servant</div>';
+ if(m==='reg')h+='<h2>'+u('reg')+'</h2><p>'+u('regd')+'</p><label>'+u('name')+'</label><input id="a_n" autocomplete="name"><label>'+u('pw')+'</label><input id="a_p" type="password" autocomplete="new-password"><label>'+u('pw2')+'</label><input id="a_p2" type="password" autocomplete="new-password" onkeydown="if(event.key===\'Enter\')doReg()"><div class="err" id="a_e"></div><button class="p" onclick="doReg()">'+u('go')+'</button>';
+ else if(m==='login')h+='<h2>'+u('back')+'<br>'+esc(U.name)+'</h2><label>'+u('pw')+'</label><input id="a_p" type="password" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')doLogin()"><div class="err" id="a_e"></div><button class="p" onclick="doLogin()">'+u('enter')+'</button><p><button class="x" onclick="authUI(\'reset\')">'+u('forgot')+'</button></p>';
+ else h+='<p>'+u('sure')+'</p><button class="p" onclick="doReset()">'+u('yes')+'</button> <button class="g" onclick="authUI(\'login\')">'+u('no')+'</button>';
+ o.innerHTML=h+'</div>';
+}
+async function doReg(){
+ var n=$('#a_n').value.trim(),p=$('#a_p').value,p2=$('#a_p2').value,e=$('#a_e');
+ if(!n){e.textContent=u('e1');return}if(p.length<4){e.textContent=u('e2');return}if(p!==p2){e.textContent=u('e3');return}
+ var salt=Math.random().toString(36).slice(2)+Date.now();
+ U={name:n,salt:salt,hash:await hp(p,salt),type:'',goals:null};saveU();setSess(true);start();
+}
+async function doLogin(){var h=await hp($('#a_p').value,U.salt);if(h!==U.hash){$('#a_e').textContent=u('e4');return}setSess(true);start()}
+function doReset(){try{['biz_user','biz_v1','biz_tour','biz_sess'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}S={tx:[],inv:[],tasks:[]};U=null;HIST=[];$('#chat').innerHTML='';render();authUI('reg')}
+function logout(){setSess(false);$('#setup').hidden=true;authUI('login')}
+function openSetup(first){
+ var o=$('#setup');o.hidden=false;var ty=U.type||'retail',g=U.goals||dflt(ty);
+ o.innerHTML='<div class="acard"><h2>'+(first?u('set'):u('st'))+'</h2><label>'+u('q1')+'</label><select id="s_t" style="float:none;width:100%" onchange="sdef()">'+TYPES.map(function(k,i){return '<option value="'+k+'"'+(ty===k?' selected':'')+'>'+A().types[i]+'</option>'}).join('')+'</select><label style="margin-top:12px">'+u('q2')+'</label>'+GOALS.map(function(k,i){return '<label class="chk"><input type="checkbox" id="g_'+k+'"'+(g[k]?' checked':'')+'> '+A().goals[i]+'</label>'}).join('')+'<p><button class="p" onclick="saveSetup('+(first?1:0)+')">'+u('save')+'</button></p>'+(first?'':'<p><button class="g" onclick="$(\'#setup\').hidden=true">'+u('no')+'</button> <button class="x" onclick="logout()">'+u('out')+'</button></p>')+'</div>';
+}
+function sdef(){var g=dflt($('#s_t').value);GOALS.forEach(function(k){$('#g_'+k).checked=g[k]})}
+function saveSetup(first){
+ var g={};GOALS.forEach(function(k){g[k]=$('#g_'+k).checked});if(!g.acc&&!g.stock&&!g.price&&!g.tasks)g.acc=true;
+ U.type=$('#s_t').value;U.goals=g;saveU();$('#setup').hidden=true;applyProfile();if(first)afterSetup();else go('home');
+}
+function on(t){var m={calc:'price',ledger:'acc',stock:'stock',tasks:'tasks',ai:'ai'}[t];return !m||!U||!U.goals||!!U.goals[m]}
+function applyProfile(){if(U&&U.type)$('#p_m').value=PRE[U.type][0];calc();render()}
+function applyUI(){
+ document.querySelectorAll('nav button').forEach(function(b){b.hidden=!on(b.dataset.t)});
+ if(U){$('#hi').textContent='👋 '+A().hi+', '+U.name;var k=$('#kpi').children;if(k.length>5){k[4].hidden=!on('stock');k[5].hidden=!on('stock')}
+  var p=PRE[U.type||'other'];$('#cl').innerHTML=(LANG==='ar'?p[1]:p[2]).split(',').map(function(x){return '<option value="'+x+'">'}).join('')}
+ var a=document.querySelector('section.on');if(a&&!on(a.id.slice(2)))go('home');
+}
+var _r2=render;render=function(){_r2();applyUI()};
+function afterSetup(){go('home');var seen=false;try{seen=!!localStorage.getItem('biz_tour')}catch(e){}if(!seen)tour(0)}
+function start(){$('#auth').hidden=true;if(!U.type)openSetup(true);else{applyProfile();afterSetup()}}
+function boot(){if(!U)authUI('reg');else if(sess())start();else authUI('login')}
+go('home');calc();boot();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
+</body>
+</html>
